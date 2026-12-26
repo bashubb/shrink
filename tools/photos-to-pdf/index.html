@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photos to PDF: Combine Images Into One PDF | Shrink</title><meta name="description" content="Turn JPG, PNG and other photos into one PDF: put them in order, pick the page size and see the file size. It runs in your browser."><link rel="canonical" href="https://bashubb.com/shrink/tools/photos-to-pdf/">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#F4F5FA"><meta name="apple-itunes-app" content="app-id=6804833389">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Shrink"><meta property="og:title" content="Photos to PDF: Combine Images Into One PDF | Shrink"><meta property="og:description" content="Turn JPG, PNG and other photos into one PDF: put them in order, pick the page size and see the file size. It runs in your browser."><meta property="og:url" content="https://bashubb.com/shrink/tools/photos-to-pdf/"><meta property="og:image" content="https://bashubb.com/shrink/assets/social-preview-1-1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Shrink: we take the megabytes, you keep the files. A photo, video and PDF compressor for iPhone."><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Photos to PDF: Combine Images Into One PDF | Shrink">
+<meta name="twitter:description" content="Turn JPG, PNG and other photos into one PDF: put them in order, pick the page size and see the file size. It runs in your browser."><meta name="twitter:image" content="https://bashubb.com/shrink/assets/social-preview-1-1.png">
+<link rel="icon" href="../../assets/fav/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="../../assets/fav/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="../../assets/fav/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/site.css?v=3">
+<link rel="stylesheet" href="../../assets/tool.css?v=1"><script src="../../assets/site.js" defer></script>
+</head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="../../" aria-label="Shrink home"><img src="../../assets/app-icon-128.webp" alt="" width="40" height="40">shrink<span aria-hidden="true">.</span></a><div class="nav-links"><a href="../../#how-it-works">How it works</a><a href="../../guides/">Guides</a><a href="../../#faq">FAQ</a><a class="button small" href="https://apps.apple.com/app/id6804833389?pt=126992575&amp;ct=web_shrink_guide&amp;mt=8" data-app="shrink" data-placement="guide">Get Shrink <span aria-hidden="true">↗</span></a></div></nav></header><style>#main{--tool-accent:#6f4dff;--tool-on:#fff}.article-body .tool a.button,.article-body .tool a.dl{text-decoration:none}.article-body .tool a.button{color:#fff}.article-body .tool a.dl{background:#17171c;color:#fff}.article-body .tool a.dl span{color:#fff}</style><main id="main"><section class="article-hero"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Shrink</a><span aria-hidden="true">/</span><span>Free tool</span></nav><span class="eyebrow">Free tool</span><h1>Photos to PDF: combine images into one file</h1><p class="article-deck">Add JPG, PNG or other photos, put them in order, choose the page size and download a single PDF. It is built on your device, and your photos are never uploaded.</p><div class="badges"><span class="badge">JPG, PNG, WebP</span><span class="badge">A4, Letter or fit</span><span class="badge">Never uploaded</span><span class="badge">HEIC in Safari</span></div></div></section>
+<div class="article-layout wrap"><article class="article-body">
+<div class="tool">
+  <label class="drop" id="drop" for="file">
+    <strong>Choose photos or drop them here</strong>
+    <span>JPG, PNG, WebP, HEIC (HEIC in Safari)</span>
+    <input id="file" type="file" multiple accept="image/*,.heic,.heif">
+  </label>
+  <div class="tool-card" id="list-card" hidden style="margin-top:16px">
+    <ol class="plist" id="pages"></ol>
+    <div class="chips"><button type="button" id="clear">Clear all</button></div>
+  </div>
+  <div class="tool-card" style="margin-top:16px">
+    <div class="row">
+      <div><label for="page-size">Page size</label>
+      <select id="page-size"><option value="a4">A4</option><option value="letter">US Letter</option><option value="fit">Same as the photo</option></select></div>
+      <div><label for="quality">Quality</label>
+      <select id="quality"><option value="high">High (large file)</option><option value="small">Smaller file</option></select></div>
+      <div><label for="name">File name</label><input id="name" type="text" value="photos"></div>
+      <div><label for="limit">Size limit <span class="hint">(MB, optional)</span></label><input id="limit" type="text" inputmode="decimal" placeholder="25"></div>
+    </div>
+  </div>
+  <div class="tool-card" style="margin-top:16px">
+    <p class="muted" id="busy" hidden>Working…</p>
+    <p id="status" role="status" aria-live="polite" style="margin:0 0 8px"></p>
+    <p class="big" id="pdf-size"></p>
+    <p style="margin:12px 0 0"><a class="dl" id="download" href="#" download="photos.pdf" hidden><span>Download PDF</span></a></p>
+  </div>
+  <div class="verdict" id="verdict" role="status" aria-live="polite" hidden></div>
+  <div class="tool-cta" id="tool-cta" hidden>
+    <p><strong>Need it smaller?</strong> In Shrink you set the size you need, such as 10, 16 or 25 MB, and it makes smaller copies of photos and PDFs on your iPhone. Your originals stay as they were.</p>
+    <a class="button" href="https://apps.apple.com/app/id6804833389?pt=126992575&amp;ct=web_shrink_tool&amp;mt=8" data-app="shrink" data-placement="tool">Get Shrink for iPhone</a>
+  </div>
+  <p class="tool-note">Each photo is re-saved as a JPEG inside the PDF, so its location and camera details are not copied. Very large photos are scaled down to 4000 pixels on the long side (1600 in Smaller mode). Photos in the order shown become pages in that order.</p>
+</div>
+
+<h2>How to turn photos into a PDF</h2>
+<ol><li>Add your photos.</li><li>Put them in the order you want with Up and Down.</li><li>Choose a page size, and Smaller quality if the file has to stay small.</li><li>Download the PDF.</li></ol>
+
+<h2>If the PDF is too big</h2>
+<p>Enter the limit of the form or email in the size box and the page tells you if you are over it. For ways to bring photos down, see <a href="../../guides/compress-photos-for-email-iphone/">compress photos for email on iPhone</a>, or <a href="../../guides/compress-pdf-iphone/">compress a PDF on iPhone</a>.</p>
+
+<h2>Questions</h2>
+<p><strong>Are my photos uploaded?</strong> No. The PDF is built in your browser and has no code that sends it anywhere.</p>
+<p><strong>Why does a HEIC photo fail?</strong> Only Safari can open HEIC. In other browsers, convert the photo to JPG first.</p>
+</article></div></main><footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="../../" aria-label="Shrink home"><img src="../../assets/app-icon-128.webp" alt="" width="40" height="40">shrink<span aria-hidden="true">.</span></a><nav class="footer-links" aria-label="Footer"><a href="../../guides/">Guides</a><a href="../../privacy/">Privacy</a><a href="mailto:bashubb.dev@gmail.com">Support</a><a href="https://apps.apple.com/app/id6804833389?pt=126992575&amp;ct=web_shrink_guide&amp;mt=8" data-app="shrink" data-placement="guide">App Store ↗</a></nav></div><div class="footer-bottom"><p>Made for the little things that get in your way.</p><p>Made by <a href="https://bashubb.com/">Bashubb</a> · For iPhone · iOS 26 or later</p></div></div></footer><script src="../../assets/photos-to-pdf.js?v=1"></script>
+</body></html>
