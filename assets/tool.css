@@ -188,3 +188,41 @@
 .tool .row { align-items: stretch; }
 .tool .row > div { justify-content: flex-start; }
 .tool .row > div > label { flex: 1 0 auto; }
+/* illustrations, icons, unit fields */
+.tool-art { margin: 0 0 20px; padding: 18px 18px 14px; border-radius: 24px; background: color-mix(in srgb, var(--ta) 9%, transparent); border: 1px solid color-mix(in srgb, var(--ta) 30%, transparent); }
+.art { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; color: inherit; }
+.art .f1 { fill: color-mix(in srgb, currentColor 8%, transparent); }
+.art .f2 { fill: color-mix(in srgb, currentColor 14%, transparent); }
+.art .acc { fill: var(--ta); }
+.art .on { fill: var(--tn); font: 800 13px system-ui, sans-serif; }
+.art .mt { fill: color-mix(in srgb, currentColor 32%, transparent); }
+.art .dot { fill: currentColor; opacity: .55; }
+.art .ln { stroke: currentColor; stroke-opacity: .45; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.art .wave { stroke: var(--ta); fill: none; stroke-width: 4; stroke-linecap: round; }
+.art .arrow { stroke: var(--ta); fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.art .ring { fill: none; stroke: color-mix(in srgb, currentColor 18%, transparent); stroke-width: 12; }
+.art .ringfill { fill: none; stroke: var(--ta); stroke-width: 12; stroke-linecap: round; }
+.art .txt { fill: currentColor; font: 700 13px system-ui, sans-serif; opacity: .8; }
+.art .face { fill: color-mix(in srgb, currentColor 55%, transparent); }
+.art .px { fill: var(--ta); }
+.art-steps { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 12px 0 0; padding: 0; }
+.art-steps li { display: flex; align-items: center; gap: 10px; margin: 0; padding: 8px 12px; border-radius: 14px; background: color-mix(in srgb, currentColor 6%, transparent); font-size: 14px; line-height: 20px; }
+.art-steps b { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--ta); color: var(--tn); display: grid; place-items: center; font-size: 13px; }
+.tool .row label { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; }
+.tool .row label .hint { flex-basis: 100%; }
+.tool .ico { flex: none; color: var(--ta); }
+.tool label .ico { margin-right: 0; }
+.fld { position: relative; display: block; }
+.fld::after { content: attr(data-unit); position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 14px; font-weight: 600; opacity: .55; pointer-events: none; }
+.fld input { padding-right: 70px !important; width: 100%; box-sizing: border-box; }
+.fld input[type=number]::-webkit-inner-spin-button, .fld input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.fld input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+.tool .row > div > .fld { margin-top: auto; }
+
+/* label grid: icon left, text right, hint below text */
+.tool .row label { display: grid; grid-template-columns: 20px 1fr; column-gap: 8px; align-items: start; }
+.tool .row label .ico { grid-column: 1; grid-row: 1; margin-top: 2px; }
+.tool .row label .hint { grid-column: 2; flex-basis: auto; }
+.tool .row label:not(:has(.ico)) { display: block; }
+.tool .err:empty { display: none; }
+.tool .row p:has(> button[hidden]) { display: none; }
