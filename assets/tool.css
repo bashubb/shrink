@@ -179,3 +179,12 @@
 .nightcap { display: flex; justify-content: space-between; font-size: 13px; color: color-mix(in srgb, currentColor 65%, transparent); }
 .cyc-explain p { max-width: none !important; width: auto !important; }
 .cyc-explain { grid-template-columns: 1fr; }
+/* aligned form rows: inputs share one baseline, labels sit above */
+.tool .row { align-items: end; }
+.tool .row > div { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+.tool .row > div > label { margin-bottom: 8px; line-height: 24px; }
+.tool .row input[type="text"], .tool .row input[type="number"], .tool .row input[type="time"], .tool .row select { height: 52px; min-height: 52px; box-sizing: border-box; margin: 0; }
+.tool .row .hint { display: block; font-size: 13px; line-height: 18px; }
+.tool .row { align-items: stretch; }
+.tool .row > div { justify-content: flex-start; }
+.tool .row > div > label { flex: 1 0 auto; }
