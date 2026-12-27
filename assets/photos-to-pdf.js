@@ -1,6 +1,10 @@
 /* Shrink photos to PDF. Builds the PDF in the browser; photos are never uploaded. */
 (function (root) {
   "use strict";
+  /* Translated pages set window.PDF_T before this script; English is the fallback. {x} is filled in. */
+  var T = root.PDF_T || {};
+  function t(key, en, v) { return (T[key] || en).replace(/\{(\w+)\}/g, function (m, k) { return v && k in v ? v[k] : m; }); }
+  function dec(x) { return String(x).replace(".", T.decimal || "."); }
   var enc = new TextEncoder();
   var SIZES = { a4: [595.28, 841.89], letter: [612, 792] };
 
@@ -47,7 +51,7 @@
     return out;
   }
 
-  function fmt(bytes) { return bytes >= 1e6 ? (Math.round(bytes / 1e4) / 100) + " MB" : Math.round(bytes / 1000) + " KB"; }
+  function fmt(bytes) { return bytes >= 1e6 ? dec(Math.round(bytes / 1e4) / 100) + " MB" : Math.round(bytes / 1000) + " KB"; }
   function parseLimit(s) { s = String(s || "").trim().replace(",", "."); if (!/^\d+(\.\d+)?$/.test(s)) return null; var v = parseFloat(s); return v > 0 ? v : null; }
 
   root.PdfMath = { layout: layout, buildPdf: buildPdf, fmt: fmt, parseLimit: parseLimit };
@@ -93,9 +97,9 @@
       var nm = document.createElement("span"); nm.textContent = (i + 1) + ". " + it.file.name; nm.className = "pname";
       li.appendChild(img); li.appendChild(nm);
       function btn(t, label, fn, dis) { var b = document.createElement("button"); b.type = "button"; b.textContent = t; b.setAttribute("aria-label", label + " " + it.file.name); b.disabled = !!dis; b.onclick = fn; li.appendChild(b); }
-      btn("Up", "Move up", function () { items.splice(i - 1, 0, items.splice(i, 1)[0]); renderList(); rebuild(); }, i === 0);
-      btn("Down", "Move down", function () { items.splice(i + 1, 0, items.splice(i, 1)[0]); renderList(); rebuild(); }, i === items.length - 1);
-      btn("Remove", "Remove", function () { items.splice(i, 1); renderList(); rebuild(); });
+      btn(t("up", "Up"), t("moveUp", "Move up"), function () { items.splice(i - 1, 0, items.splice(i, 1)[0]); renderList(); rebuild(); }, i === 0);
+      btn(t("down", "Down"), t("moveDown", "Move down"), function () { items.splice(i + 1, 0, items.splice(i, 1)[0]); renderList(); rebuild(); }, i === items.length - 1);
+      btn(t("remove", "Remove"), t("remove", "Remove"), function () { items.splice(i, 1); renderList(); rebuild(); });
       listEl.appendChild(li);
     });
     listCard.hidden = items.length === 0;
@@ -110,7 +114,7 @@
     var my = ++token;
     verdict.hidden = true; cta.hidden = true; dl.hidden = true; sizeEl.textContent = "";
     if (!items.length) { status.textContent = ""; return; }
-    busy.hidden = false; status.textContent = "Building your PDF…";
+    busy.hidden = false; status.textContent = t("building", "Building your PDF…");
     var st = settings(), margin = mode.value === "fit" ? 0 : 24, chain = Promise.resolve([]);
     items.forEach(function (it) {
       chain = chain.then(function (acc) {
@@ -126,15 +130,15 @@
       var pdf = buildPdf(pages.map(function (p) { return { jpeg: p.jpeg, imgW: p.imgW, imgH: p.imgH, mode: mode.value, margin: margin }; }));
       if (url) URL.revokeObjectURL(url);
       url = URL.createObjectURL(new Blob([pdf], { type: "application/pdf" }));
-      dl.href = url; dl.download = (nameEl.value.trim().replace(/[\\/:*?"<>|]/g, "") || "photos") + ".pdf"; dl.hidden = false;
+      dl.href = url; dl.download = (nameEl.value.trim().replace(/[\\/:*?"<>|]/g, "") || t("file", "photos")) + ".pdf"; dl.hidden = false;
       busy.hidden = true;
-      status.textContent = pages.length + (pages.length === 1 ? " page" : " pages");
+      status.textContent = pages.length + " " + (pages.length === 1 ? t("page", "page") : t("pages", "pages"));
       sizeEl.textContent = fmt(pdf.length);
       sizeEl.dataset.bytes = String(pdf.length);
       limitCheck();
     }).catch(function () {
       if (my !== token) return;
-      busy.hidden = true; status.textContent = "One of the photos could not be read in this browser. HEIC photos work in Safari; in other browsers convert them to JPG first.";
+      busy.hidden = true; status.textContent = t("unreadable", "One of the photos could not be read in this browser. HEIC photos work in Safari; in other browsers convert them to JPG first.");
     });
   }
 
@@ -144,7 +148,7 @@
     if (!bytes || lim === null) { verdict.hidden = true; cta.hidden = true; return; }
     var over = bytes > lim * 1e6;
     verdict.hidden = false; verdict.className = "verdict " + (over ? "warn" : "ok");
-    verdict.textContent = over ? "Over " + lim + " MB by " + fmt(bytes - lim * 1e6) + ". Try the smaller quality, or fewer photos." : "Fits under " + lim + " MB.";
+    verdict.textContent = over ? t("over", "Over {limit} MB by {by}. Try the smaller quality, or fewer photos.", { limit: dec(lim), by: fmt(bytes - lim * 1e6) }) : t("fits", "Fits under {limit} MB.", { limit: dec(lim) });
     cta.hidden = !over;
   }
 
@@ -166,6 +170,6 @@
   drop.addEventListener("drop", function (e) { add(e.dataTransfer && e.dataTransfer.files); });
   mode.addEventListener("change", rebuild); qual.addEventListener("change", rebuild);
   limitEl.addEventListener("input", limitCheck);
-  nameEl.addEventListener("input", function () { if (!dl.hidden) dl.download = (nameEl.value.trim().replace(/[\\/:*?"<>|]/g, "") || "photos") + ".pdf"; });
+  nameEl.addEventListener("input", function () { if (!dl.hidden) dl.download = (nameEl.value.trim().replace(/[\\/:*?"<>|]/g, "") || t("file", "photos")) + ".pdf"; });
   $("clear").addEventListener("click", function () { items = []; renderList(); rebuild(); });
 })(typeof window !== "undefined" ? window : globalThis);
